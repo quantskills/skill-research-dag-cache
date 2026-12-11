@@ -1,0 +1,135 @@
+{
+  "cache": {
+    "mode": "cold_default",
+    "phases": {
+      "cold": {
+        "cache_hits": 0,
+        "cache_keys": {
+          "2026-09-07::prices": "de9449d66ed04934502dded4228a4124251cc3ad8ca6d26be7dacc7e8b84dbe7",
+          "2026-09-07::summary": "da15e6ed1dc6b6d5c88210ba93b14df28d4d559fc79df580e2d88d68aa3c3f1d"
+        },
+        "cache_misses": 2,
+        "cache_records_complete": true,
+        "expected_sdk_requests": 1,
+        "expected_valid_cache_records": 2,
+        "task_count": 2,
+        "valid_cache_records": 2
+      },
+      "repeat": {
+        "cache_hits": 2,
+        "cache_keys": {
+          "2026-09-07::prices": "de9449d66ed04934502dded4228a4124251cc3ad8ca6d26be7dacc7e8b84dbe7",
+          "2026-09-07::summary": "da15e6ed1dc6b6d5c88210ba93b14df28d4d559fc79df580e2d88d68aa3c3f1d"
+        },
+        "cache_misses": 0,
+        "cache_records_complete": true,
+        "expected_sdk_requests": 0,
+        "expected_valid_cache_records": 2,
+        "task_count": 2,
+        "valid_cache_records": 2
+      },
+      "warm": {
+        "cache_hits": 2,
+        "cache_keys": {
+          "2026-09-07::prices": "de9449d66ed04934502dded4228a4124251cc3ad8ca6d26be7dacc7e8b84dbe7",
+          "2026-09-07::summary": "da15e6ed1dc6b6d5c88210ba93b14df28d4d559fc79df580e2d88d68aa3c3f1d",
+          "2026-09-08::prices": "089cbfc4cc41b8abd4eaac41a24d94bc96b99f2dc9b74548f099a3d9c82013d7",
+          "2026-09-08::summary": "4b9bedb045fb8f207250f38f5b4aa0d825ad643d50507f69d7dec5e00dd8a3ac"
+        },
+        "cache_misses": 2,
+        "cache_records_complete": true,
+        "expected_sdk_requests": 1,
+        "expected_valid_cache_records": 4,
+        "task_count": 4,
+        "valid_cache_records": 4
+      }
+    },
+    "root": "artifacts\\delivery-20260912\\live-video\\20260912-191347-4b296f3c\\dag"
+  },
+  "cache_integrity": {
+    "expected": {
+      "all_phase_cache_records_valid": true,
+      "repeat_all_tasks_cached": true,
+      "repeat_sdk_requests": 0,
+      "same_date_keys_stable_across_uuid_runs": true,
+      "sdk_requests_equal_uncached_prices_tasks": true
+    },
+    "observed": {
+      "phase_records": {
+        "cold": 2,
+        "repeat": 2,
+        "warm": 4
+      },
+      "valid_records": 8
+    }
+  },
+  "checked_at": "2026-09-12T11:13:50.928646Z",
+  "client": {
+    "base_url": null,
+    "credential_kind": "password",
+    "has_credentials": true,
+    "mode": "live",
+    "sdk": "panda_data",
+    "sdk_version": "0.0.12",
+    "simulation_reason": null,
+    "timeout": 30.0
+  },
+  "dates": [
+    "2026-09-07",
+    "2026-09-08"
+  ],
+  "limits": "Two single-symbol historical queries. No production Alpha, backtest, or trade execution.",
+  "parquet_path": "artifacts\\delivery-20260912\\live-video\\20260912-191347-4b296f3c\\market_sample.parquet",
+  "parquet_rows": 2,
+  "parquet_sha256": "27391b71374debabb80a98ce3060b2ad5560c8eddf298668877a185de2beac74",
+  "requests": {
+    "cold": 1,
+    "incremental": 1,
+    "initial": 1,
+    "repeat": 0,
+    "warm": 1
+  },
+  "run_ids": {
+    "incremental": "143815ae-fa9d-46d3-85db-73458f3e6487",
+    "initial": "ad33e16b-402d-40f5-bded-207da36c9864",
+    "repeat": "9e98a285-5016-4afc-b385-f9a293f363b5"
+  },
+  "runs": {
+    "incremental": {
+      "blocked_tasks": 0,
+      "cache_hits": 2,
+      "cache_misses": 2,
+      "failed_tasks": 0,
+      "noncache_tasks": 0,
+      "report_path": "artifacts\\delivery-20260912\\live-video\\20260912-191347-4b296f3c\\dag\\runs\\143815ae-fa9d-46d3-85db-73458f3e6487.json",
+      "retry_count": 0,
+      "run_id": "143815ae-fa9d-46d3-85db-73458f3e6487",
+      "task_count": 4
+    },
+    "initial": {
+      "blocked_tasks": 0,
+      "cache_hits": 0,
+      "cache_misses": 2,
+      "failed_tasks": 0,
+      "noncache_tasks": 0,
+      "report_path": "artifacts\\delivery-20260912\\live-video\\20260912-191347-4b296f3c\\dag\\runs\\ad33e16b-402d-40f5-bded-207da36c9864.json",
+      "retry_count": 0,
+      "run_id": "ad33e16b-402d-40f5-bded-207da36c9864",
+      "task_count": 2
+    },
+    "repeat": {
+      "blocked_tasks": 0,
+      "cache_hits": 2,
+      "cache_misses": 0,
+      "failed_tasks": 0,
+      "noncache_tasks": 0,
+      "report_path": "artifacts\\delivery-20260912\\live-video\\20260912-191347-4b296f3c\\dag\\runs\\9e98a285-5016-4afc-b385-f9a293f363b5.json",
+      "retry_count": 0,
+      "run_id": "9e98a285-5016-4afc-b385-f9a293f363b5",
+      "task_count": 2
+    }
+  },
+  "source": "live_panda_data",
+  "status": "passed",
+  "symbol": "000001.SZ"
+}

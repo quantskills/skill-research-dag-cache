@@ -1,0 +1,139 @@
+{
+  "edges": [
+    {
+      "from": "snapshot",
+      "to": "clean"
+    },
+    {
+      "from": "clean",
+      "to": "aggregate"
+    },
+    {
+      "from": "aggregate",
+      "to": "report"
+    }
+  ],
+  "nodes": [
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-snapshot-v1",
+      "config_fingerprint": "669402278659d7bfe96e6636b7744d283719dd19d3517eb2ed8797430b6f51f7",
+      "dependencies": [],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": "e7d4f5c10b89352c4faedf77af41a209188a72557154a460b5a5fcec2c8ddda7",
+        "kind": "callable"
+      },
+      "metadata": {
+        "file_fingerprint": "per-date bytes+sha256",
+        "stage": "按日快照读取"
+      },
+      "metadata_fingerprint": "408889cab21444c6c344894d611833cd29ab22e9da9564335bb291d713e7b57b",
+      "name": "snapshot",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-snapshot-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-clean-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "dependencies": [
+        "snapshot"
+      ],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata": {
+        "rejects_bad_close": true,
+        "stage": "校验清洗"
+      },
+      "metadata_fingerprint": "f370a81ead8ff390f9adc77520a5d24c4614c13dccd615d5fe35b9a5f6023c90",
+      "name": "clean",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-clean-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-aggregate-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "dependencies": [
+        "clean"
+      ],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata": {
+        "stage": "汇总",
+        "uses_factor_or_backtest": false
+      },
+      "metadata_fingerprint": "bf5a0f7723777676018ed2cae0976015d86d7ae09082a3379128f1ddbb8a3a1b",
+      "name": "aggregate",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-aggregate-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-metadata-v1",
+      "config_fingerprint": "4e115f5c02d8cc5305b1918dd312775ec3fbc42e8e36544d2f0a7b148906361e",
+      "dependencies": [],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata": {
+        "file_dependency": false,
+        "stage": "metadata独立分支"
+      },
+      "metadata_fingerprint": "84814747575cecd732d41c2328cb66eb379c6b8dcb602c3359a8eb07ea6c0a60",
+      "name": "metadata",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-metadata-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-report-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "dependencies": [
+        "aggregate"
+      ],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata": {
+        "stage": "报告",
+        "style_param_visible_here_only": true
+      },
+      "metadata_fingerprint": "aee91c48c2b2ef5aa77d9dda8605c2c87afb54b0f0973014045f209149d50483",
+      "name": "report",
+      "pandaai_identity_fingerprint": null,
+      "params": [
+        "style"
+      ],
+      "source_fingerprint": "explicit:dag-delivery-report-v1",
+      "version": "1"
+    }
+  ],
+  "schema_version": "2.0",
+  "targets": [
+    "aggregate",
+    "clean",
+    "metadata",
+    "report",
+    "snapshot"
+  ]
+}

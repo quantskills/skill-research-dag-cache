@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "checked_at": "2026-09-18T19:22:16.338910+00:00",
+  "scope": "independent split submission offline revalidation",
+  "python": "3.11.15",
+  "other_skill_present": false,
+  "checks": [
+    {
+      "check": "test",
+      "exit_code": 0,
+      "log": "test.log"
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "log": "build.log"
+    },
+    {
+      "check": "demo",
+      "exit_code": 0,
+      "log": "demo.log"
+    }
+  ],
+  "test_summary": "27 passed, 6 subtests passed in 5.54s",
+  "demo_status": "passed",
+  "network_calls_requested": false,
+  "original_video_and_live_evidence_date": "2026-09-12"
+}

@@ -1,0 +1,337 @@
+{
+  "created_at": "2026-09-12T11:18:59.322224Z",
+  "dates": [
+    "2026-09-07"
+  ],
+  "event_count": 12,
+  "failures": [],
+  "finished_at": "2026-09-12T11:18:59.392293Z",
+  "graph_plan": [
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-snapshot-v1",
+      "config_fingerprint": "669402278659d7bfe96e6636b7744d283719dd19d3517eb2ed8797430b6f51f7",
+      "dependencies": [],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": "e7d4f5c10b89352c4faedf77af41a209188a72557154a460b5a5fcec2c8ddda7",
+        "kind": "callable"
+      },
+      "metadata_fingerprint": "408889cab21444c6c344894d611833cd29ab22e9da9564335bb291d713e7b57b",
+      "name": "snapshot",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-snapshot-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-clean-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "dependencies": [
+        "snapshot"
+      ],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata_fingerprint": "f370a81ead8ff390f9adc77520a5d24c4614c13dccd615d5fe35b9a5f6023c90",
+      "name": "clean",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-clean-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-aggregate-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "dependencies": [
+        "clean"
+      ],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata_fingerprint": "bf5a0f7723777676018ed2cae0976015d86d7ae09082a3379128f1ddbb8a3a1b",
+      "name": "aggregate",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-aggregate-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-metadata-v1",
+      "config_fingerprint": "4e115f5c02d8cc5305b1918dd312775ec3fbc42e8e36544d2f0a7b148906361e",
+      "dependencies": [],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata_fingerprint": "84814747575cecd732d41c2328cb66eb379c6b8dcb602c3359a8eb07ea6c0a60",
+      "name": "metadata",
+      "pandaai_identity_fingerprint": null,
+      "params": [],
+      "source_fingerprint": "explicit:dag-delivery-metadata-v1",
+      "version": "1"
+    },
+    {
+      "cache": true,
+      "code_fingerprint": "explicit:dag-delivery-report-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "dependencies": [
+        "aggregate"
+      ],
+      "function_identity_fingerprint": null,
+      "input_fingerprint_descriptor": {
+        "fingerprint": null,
+        "kind": "none"
+      },
+      "metadata_fingerprint": "aee91c48c2b2ef5aa77d9dda8605c2c87afb54b0f0973014045f209149d50483",
+      "name": "report",
+      "pandaai_identity_fingerprint": null,
+      "params": [
+        "style"
+      ],
+      "source_fingerprint": "explicit:dag-delivery-report-v1",
+      "version": "1"
+    }
+  ],
+  "graph_plan_fingerprint": "6787f8b8c08b6ee400f60ae65ae548b4069cc703a5e6e4e15fa3afbeab9d4915",
+  "incremental": {
+    "blocked_task_ids": [],
+    "computed_task_ids": [
+      "2026-09-07::snapshot",
+      "2026-09-07::clean",
+      "2026-09-07::aggregate",
+      "2026-09-07::metadata",
+      "2026-09-07::report"
+    ],
+    "failed_task_ids": [],
+    "is_resume": false,
+    "new_dates": [
+      "2026-09-07"
+    ],
+    "partitions": {
+      "2026-09-07": {
+        "date": "2026-09-07",
+        "new": true
+      }
+    },
+    "previous_status": null,
+    "reused_task_ids": []
+  },
+  "node_params_fingerprint": "001caebfeeb5121bf0d08b227f251d13b02db50240e3a6057d82eedf3a0492b0",
+  "params_fingerprint": "b3e29f9bc17234f1a21a857f2d2047b03ecfa20f0d33974675615f6ab4337d34",
+  "run_id": "first",
+  "run_input_fingerprint": "3c059fe923983453807aee1c3ad6f4453c348ba270da8d0a03a400b509935b43",
+  "schema_version": "2.0",
+  "started_at": "2026-09-12T11:18:59.322224Z",
+  "status": "completed",
+  "summary": {
+    "blocked_tasks": 0,
+    "cache_hits": 0,
+    "cache_misses": 5,
+    "failed_tasks": 0,
+    "noncache_tasks": 0,
+    "retry_count": 0,
+    "task_count": 5
+  },
+  "target_plan": [
+    "aggregate",
+    "clean",
+    "metadata",
+    "report",
+    "snapshot"
+  ],
+  "targets": [
+    "aggregate",
+    "clean",
+    "metadata",
+    "report",
+    "snapshot"
+  ],
+  "tasks": {
+    "2026-09-07::aggregate": {
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "duration": 0.005366800003685057,
+          "output_fingerprint": "388fc83ae197b869a826e945b40c5489e697706744adc1493acabace074d82a8",
+          "status": "success"
+        }
+      ],
+      "attempts": 1,
+      "cache_enabled": true,
+      "cache_hit": false,
+      "cache_key": "966a8ccb0f537e8af362ce0345699d72bf7ec462251556f4b0bd8b086519c6c2",
+      "cache_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\966a8ccb0f537e8af362ce0345699d72bf7ec462251556f4b0bd8b086519c6c2.json",
+      "code_fingerprint": "explicit:dag-delivery-aggregate-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "date": "2026-09-07",
+      "dependency_keys": {
+        "clean": "660f5f45ba191b19f6e7aecca44080476a91f384fd4ae69f7c8d90d9c41d15d2"
+      },
+      "duration": 0.005564500053878874,
+      "duration_seconds": 0.005564500053878874,
+      "finished_at": "2026-09-12T11:18:59.363534Z",
+      "input_fingerprint": "953b22e62d559156c2cc5d4a3f18e479221411c310f7fb9f0bb2dc60b095388e",
+      "node_name": "aggregate",
+      "output_fingerprint": "388fc83ae197b869a826e945b40c5489e697706744adc1493acabace074d82a8",
+      "output_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\966a8ccb0f537e8af362ce0345699d72bf7ec462251556f4b0bd8b086519c6c2.json",
+      "pandaai_identity_fingerprint": null,
+      "params_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result_type": "builtins.dict",
+      "source_fingerprint": "explicit:dag-delivery-aggregate-v1",
+      "started_at": "2026-09-12T11:18:59.357198Z",
+      "status": "success",
+      "upstream_result_fingerprints": {
+        "clean": "2917189ce13a8221dc977f6b037617e363f64604306e25bafce95293515758c8"
+      }
+    },
+    "2026-09-07::clean": {
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "duration": 0.0060674999840557575,
+          "output_fingerprint": "2917189ce13a8221dc977f6b037617e363f64604306e25bafce95293515758c8",
+          "status": "success"
+        }
+      ],
+      "attempts": 1,
+      "cache_enabled": true,
+      "cache_hit": false,
+      "cache_key": "660f5f45ba191b19f6e7aecca44080476a91f384fd4ae69f7c8d90d9c41d15d2",
+      "cache_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\660f5f45ba191b19f6e7aecca44080476a91f384fd4ae69f7c8d90d9c41d15d2.json",
+      "code_fingerprint": "explicit:dag-delivery-clean-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "date": "2026-09-07",
+      "dependency_keys": {
+        "snapshot": "6177600940f61cb3d11b263ca27b4af7b72c5c243d768b920b3cb89612e6d2af"
+      },
+      "duration": 0.006245500000659376,
+      "duration_seconds": 0.006245500000659376,
+      "finished_at": "2026-09-12T11:18:59.353413Z",
+      "input_fingerprint": "953b22e62d559156c2cc5d4a3f18e479221411c310f7fb9f0bb2dc60b095388e",
+      "node_name": "clean",
+      "output_fingerprint": "2917189ce13a8221dc977f6b037617e363f64604306e25bafce95293515758c8",
+      "output_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\660f5f45ba191b19f6e7aecca44080476a91f384fd4ae69f7c8d90d9c41d15d2.json",
+      "pandaai_identity_fingerprint": null,
+      "params_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result_type": "builtins.dict",
+      "source_fingerprint": "explicit:dag-delivery-clean-v1",
+      "started_at": "2026-09-12T11:18:59.347105Z",
+      "status": "success",
+      "upstream_result_fingerprints": {
+        "snapshot": "9df071e6de81cc215faf6aecd5cae577947ff1a28073320391e7a2aa29f2d047"
+      }
+    },
+    "2026-09-07::metadata": {
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "duration": 0.008319899963680655,
+          "output_fingerprint": "73b08be428b32bca2cc47c3f8786fbcb549f27d845fdcd3ddb33e004107459f6",
+          "status": "success"
+        }
+      ],
+      "attempts": 1,
+      "cache_enabled": true,
+      "cache_hit": false,
+      "cache_key": "8c471a4ead9acc2d025a68c378230a3f8109a5055805cce1299166abce2fee4f",
+      "cache_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\8c471a4ead9acc2d025a68c378230a3f8109a5055805cce1299166abce2fee4f.json",
+      "code_fingerprint": "explicit:dag-delivery-metadata-v1",
+      "config_fingerprint": "4e115f5c02d8cc5305b1918dd312775ec3fbc42e8e36544d2f0a7b148906361e",
+      "date": "2026-09-07",
+      "dependency_keys": {},
+      "duration": 0.008465999970212579,
+      "duration_seconds": 0.008465999970212579,
+      "finished_at": "2026-09-12T11:18:59.375808Z",
+      "input_fingerprint": "953b22e62d559156c2cc5d4a3f18e479221411c310f7fb9f0bb2dc60b095388e",
+      "node_name": "metadata",
+      "output_fingerprint": "73b08be428b32bca2cc47c3f8786fbcb549f27d845fdcd3ddb33e004107459f6",
+      "output_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\8c471a4ead9acc2d025a68c378230a3f8109a5055805cce1299166abce2fee4f.json",
+      "pandaai_identity_fingerprint": null,
+      "params_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result_type": "builtins.dict",
+      "source_fingerprint": "explicit:dag-delivery-metadata-v1",
+      "started_at": "2026-09-12T11:18:59.367554Z",
+      "status": "success",
+      "upstream_result_fingerprints": {}
+    },
+    "2026-09-07::report": {
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "duration": 0.006932599993888289,
+          "output_fingerprint": "d5d1bad8000320a1be7f08105c62e4207757044bbfad038cafd884971fee6cd0",
+          "status": "success"
+        }
+      ],
+      "attempts": 1,
+      "cache_enabled": true,
+      "cache_hit": false,
+      "cache_key": "4f68ab25a978d13e32c61a82f8e85feaf6efdc3d397441bbdf1982ef9eceb3ae",
+      "cache_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\4f68ab25a978d13e32c61a82f8e85feaf6efdc3d397441bbdf1982ef9eceb3ae.json",
+      "code_fingerprint": "explicit:dag-delivery-report-v1",
+      "config_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "date": "2026-09-07",
+      "dependency_keys": {
+        "aggregate": "966a8ccb0f537e8af362ce0345699d72bf7ec462251556f4b0bd8b086519c6c2"
+      },
+      "duration": 0.007121699978597462,
+      "duration_seconds": 0.007121699978597462,
+      "finished_at": "2026-09-12T11:18:59.387613Z",
+      "input_fingerprint": "d2e2bba6f665cbe49a8fca4c9cdcb2c173b684f66bdc4307649e244ee260acb3",
+      "node_name": "report",
+      "output_fingerprint": "d5d1bad8000320a1be7f08105c62e4207757044bbfad038cafd884971fee6cd0",
+      "output_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\4f68ab25a978d13e32c61a82f8e85feaf6efdc3d397441bbdf1982ef9eceb3ae.json",
+      "pandaai_identity_fingerprint": null,
+      "params_fingerprint": "b3e29f9bc17234f1a21a857f2d2047b03ecfa20f0d33974675615f6ab4337d34",
+      "result_type": "builtins.dict",
+      "source_fingerprint": "explicit:dag-delivery-report-v1",
+      "started_at": "2026-09-12T11:18:59.380449Z",
+      "status": "success",
+      "upstream_result_fingerprints": {
+        "aggregate": "388fc83ae197b869a826e945b40c5489e697706744adc1493acabace074d82a8"
+      }
+    },
+    "2026-09-07::snapshot": {
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "duration": 0.010244000004604459,
+          "output_fingerprint": "9df071e6de81cc215faf6aecd5cae577947ff1a28073320391e7a2aa29f2d047",
+          "status": "success"
+        }
+      ],
+      "attempts": 1,
+      "cache_enabled": true,
+      "cache_hit": false,
+      "cache_key": "6177600940f61cb3d11b263ca27b4af7b72c5c243d768b920b3cb89612e6d2af",
+      "cache_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\6177600940f61cb3d11b263ca27b4af7b72c5c243d768b920b3cb89612e6d2af.json",
+      "code_fingerprint": "explicit:dag-delivery-snapshot-v1",
+      "config_fingerprint": "669402278659d7bfe96e6636b7744d283719dd19d3517eb2ed8797430b6f51f7",
+      "date": "2026-09-07",
+      "dependency_keys": {},
+      "duration": 0.010503800003789365,
+      "duration_seconds": 0.010503800003789365,
+      "finished_at": "2026-09-12T11:18:59.342805Z",
+      "input_fingerprint": "c7df1315220498e16369cba86cb5944e8fb3dacd80d93f5b481f6da1b14547f5",
+      "node_name": "snapshot",
+      "output_fingerprint": "9df071e6de81cc215faf6aecd5cae577947ff1a28073320391e7a2aa29f2d047",
+      "output_path": "artifacts\\delivery-20260912\\dag-video-final\\dag\\cache\\6177600940f61cb3d11b263ca27b4af7b72c5c243d768b920b3cb89612e6d2af.json",
+      "pandaai_identity_fingerprint": null,
+      "params_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result_type": "builtins.dict",
+      "source_fingerprint": "explicit:dag-delivery-snapshot-v1",
+      "started_at": "2026-09-12T11:18:59.332126Z",
+      "status": "success",
+      "upstream_result_fingerprints": {}
+    }
+  }
+}

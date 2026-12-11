@@ -1,0 +1,6 @@
+# Direct dependencies locked from the tested local Python environment.
+panda_data==0.0.12
+pandas==3.0.5
+pyarrow==25.0.0
+pytest==9.1.1
+python-dotenv==1.2.2
